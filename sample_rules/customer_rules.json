@@ -1,0 +1,75 @@
+{
+  "rules": [
+    {
+      "id": "customer_id_required",
+      "field": "customer_id",
+      "type": "required",
+      "severity": "error",
+      "message": "Customer ID is required"
+    },
+    {
+      "id": "name_required",
+      "field": "name",
+      "type": "required",
+      "severity": "error",
+      "message": "Customer name is required"
+    },
+    {
+      "id": "email_required",
+      "field": "email",
+      "type": "required",
+      "severity": "error",
+      "message": "Email address is required"
+    },
+    {
+      "id": "age_type_check",
+      "field": "age",
+      "type": "type_check",
+      "severity": "error",
+      "message": "Age must be an integer",
+      "params": {
+        "expected_type": "integer"
+      }
+    },
+    {
+      "id": "email_format",
+      "field": "email",
+      "type": "regex",
+      "severity": "error",
+      "message": "Email must match standard email format",
+      "params": {
+        "pattern": "^[\\w.+-]+@[\\w-]+\\.[\\w.]+$"
+      }
+    },
+    {
+      "id": "age_range",
+      "field": "age",
+      "type": "range",
+      "severity": "warning",
+      "message": "Age must be between 18 and 99",
+      "params": {
+        "min": 18,
+        "max": 99
+      }
+    },
+    {
+      "id": "customer_id_unique",
+      "field": "customer_id",
+      "type": "uniqueness",
+      "severity": "error",
+      "message": "Customer ID must be unique across all records"
+    },
+    {
+      "id": "end_date_after_start",
+      "field": null,
+      "type": "cross_field",
+      "severity": "error",
+      "message": "End date must be on or after start date",
+      "params": {
+        "left_field": "end_date",
+        "operator": ">=",
+        "right_field": "start_date"
+      }
+    }
+  ]
+}

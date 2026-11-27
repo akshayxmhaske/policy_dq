@@ -1,0 +1,32 @@
+{
+  "hooks": [
+    {
+      "name": "run-tests-after-task",
+      "trigger": "after-task",
+      "description": "Run all unit tests after completing a task to catch regressions immediately",
+      "command": "cd $PROJECT_ROOT && mvn test -q -Dsurefire.useFile=false 2>&1 | tail -20",
+      "failBehavior": "warn"
+    },
+    {
+      "name": "compile-check",
+      "trigger": "after-task",
+      "description": "Ensure the project compiles cleanly after any code changes — blocks task completion if compilation fails",
+      "command": "cd $PROJECT_ROOT && mvn compile -q 2>&1 | tail -10",
+      "failBehavior": "block"
+    },
+    {
+      "name": "enforce-test-coverage",
+      "trigger": "before-commit",
+      "description": "Verify that test files exist for all major components — blocks commit if test count drops below threshold",
+      "command": "cd $PROJECT_ROOT && test $(find src/test -name '*Test.java' -o -name '*IT.java' | wc -l) -ge 10",
+      "failBehavior": "block"
+    },
+    {
+      "name": "check-documentation",
+      "trigger": "before-commit",
+      "description": "Verify that required documentation files (README.md, DECISIONS.md, KIRO_USAGE.md) exist and are non-empty",
+      "command": "cd $PROJECT_ROOT && test -s README.md && test -s DECISIONS.md && test -s KIRO_USAGE.md",
+      "failBehavior": "warn"
+    }
+  ]
+}
